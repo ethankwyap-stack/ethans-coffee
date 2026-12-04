@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethan Yap</title>
+  <meta name="description" content="Ethan Yap. Business student at UC Davis who builds things and makes coffee.">
+  <script>document.documentElement.className = "js";
+    // Before first paint: indoor overlays wait for their 3D surfaces, with a bounded plain-page fallback.
+    try {
+      if (document.createElement("canvas").getContext("webgl2")) {
+        document.documentElement.classList.add("gl");
+        setTimeout(() => {
+          if (!document.querySelector(".stage")?.classList.contains("lit")) document.documentElement.classList.remove("gl");
+        }, 12000);
+      }
+    } catch {}
+    // Phones get the plain page until the phone pass (PLAN-redesign.md item 13); a room's link opens its section there.
+    // index.html?shop = see the phone shop anyway (for the phone pass). everything.mjs PH1-PH2
+    try {
+      if (/[?&]shop\b/.test(location.search)) sessionStorage.shop = "1";
+      if (matchMedia("(max-width: 600px)").matches && !sessionStorage.shop)
+        location.replace("everything.html" + ({ "#specials": "#builds", "#shifts": "#experience", "#offclock": "#about" }[location.hash] || ""));
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="top-name" href="#street">Ethan Yap</a>
+    <!-- the register's way back (Ethan 2026-11-21): in the top bar, so it never covers the cork board; JS shows it on the register only -->
+    <button class="back top-back" type="button">&larr; Back to the bar</button>
+  </header>
+  <!-- the plain page: everything at once, no walking (PLAN-alex-feedback.md 2.4). Outside .top: its blur would trap a
+       fixed child, and on phones this sits bottom left. The words come from content.js plainLinkText. -->
+  <a class="plain-link" href="everything.html">Quick view</a>
+  <!-- the ONE action on the first screen (GATE Mirror test, Ethan 2026-12-01 "Go A"): street, inside, counter only (CSS).
+       main.js gives it the register button's mailto and opens the email card from it. No JS: never shows. -->
+  <a class="button top-coffee">Let’s get coffee!</a>
+
+  <!-- the corner: LinkedIn / GitHub / Instagram (Bootstrap Icons, MIT), inside + counter only (PLAN-links.md).
+       The small corner coffee button is gone (Ethan, 2026-11-19): the big one lives on the register's counter. -->
+  <div class="corner">
+    <nav class="links corner-links" aria-label="Ethan online">
+      <a href="https://www.linkedin.com/in/ethan-yap-827a45346/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
+      <a href="https://github.com/ethankwyap-stack" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+      <a href="https://www.instagram.com/ethan.yap1" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- THE STAGE. With JavaScript it is one locked screen: each scroll, swipe or key is one step into the shop.
+         Without it, the four scenes stack as a normal page. The rooms live OUTSIDE the stage (see main.js, pageParts). -->
+    <div class="stage">
+
+    <!-- 1. THE STREET: outside the shop: the 3D pavilion (pavilion.js) is the centre piece;
+         the headline stays for screen readers only. -->
+    <section id="street" data-scene aria-label="Outside the shop">
+      <div class="wrap door">
+        <h1 class="sr-only">Ethan Yap. Business student at UC Davis who builds things and makes coffee.</h1>
+        <div class="street-words"><!-- the motto (the who-he-is line under it went 2026-12-01, Ethan) -->
+          <p class="motto">Let’s get something <em>done</em>.</p><!-- Ethan's motto, 2026-11-26 -->
+        </div>
+        <!-- no JS: the still render of the pavilion (with JS, .stage shows it under the 3D) -->
+        <img class="street-still" src="assets/pavilion-still.jpg" alt="" width="2160" height="900">
+        <a class="step-cue" href="#inside">Scroll to come in<span class="cue-count">1 of 4</span></a>
+      </div>
+    </section>
+
+    <!-- 2. INSIDE: just through the door. The table: what Ethan is reading, and Life Stories, the book he wrote. -->
+    <section id="inside" data-scene aria-label="Inside the shop">
+      <div class="wrap inside">
+        <!-- the two books are 3D, on the oak table (pavilion.js); these see-through buttons sit over them (data-anchor =
+             the 3D object's name, placed by pavilion.js placeAnchors). No WebGL: they hide and the plain line below shows. -->
+        <button class="book-stand" data-anchor="lifeStories" type="button" aria-label="Life Stories, a book I wrote" aria-expanded="false" aria-controls="shelf-card"></button>
+        <button class="reading-now" data-anchor="reading" type="button" aria-label="Empire of AI by Karen Hao, reading now" aria-expanded="false" aria-controls="shelf-card"></button>
+        <!-- the card for a book (main.js fills it from content.js and places it beside the book) -->
+        <div class="shelf-card" id="shelf-card" hidden>
+          <img class="shelf-card-cover" alt="" width="333" height="500">
+          <div class="shelf-card-words"><span class="shelf-card-label">Finished</span><span class="shelf-card-title"></span><span class="shelf-card-author"></span>
+            <p class="shelf-card-note" hidden></p><a class="shelf-card-link" target="_blank" rel="noopener" hidden>See it on Amazon</a>
+            <div class="shelf-card-take" hidden><span class="shelf-card-label">Main takeaway</span><p></p></div></div>
+        </div>
+        <!-- the Reading list (PLAN-alex-feedback.md 4.3): content.js reading, then readingPicks. Keep it the same as
+             content.js (verify/inside.mjs N1). A book's "why" line, once Ethan writes it: <p class="why">...</p> in its li. -->
+        <div class="shelf-list">
+          <h3 class="list-head">Reading list</h3>
+          <p class="list-hint">Click on each!</p><!-- PLAN-feedback-2026-12-01 B2; JS only (no JS = the titles do not open) -->
+          <ul>
+            <li><cite>Empire of AI</cite> <span class="by">Karen Hao</span> <span class="now">Reading now</span></li>
+            <li><cite>Zero to One</cite> <span class="by">Peter Thiel</span></li>
+            <li><cite>The Worlds I See</cite> <span class="by">Fei-Fei Li</span></li>
+            <li><cite>Atomic Habits</cite> <span class="by">James Clear</span></li>
+            <li><cite>Map</cite> <span class="by">Wisława Szymborska</span></li>
+            <li><cite>The Almanack of Naval Ravikant</cite> <span class="by">Eric Jorgenson</span></li>
+          </ul>
+        </div>
+        <p class="wrote-line">In 5 months, I wrote, published, and delivered <cite>Life Stories</cite>, a 47-story reading and writing book for students learning English as a second language. I then expanded its reach in San Francisco so that any English learner could use it. Check it out here! <a href="https://www.amazon.com/dp/B0DWWTB2XV" target="_blank" rel="noopener">See it on Amazon</a></p>
+      </div>
+      <a class="step-cue" href="#bar">Scroll to experience more<span class="cue-count">2 of 4</span></a>
+    </section>
+
+    <!-- 3. THE COUNTER: the 3D bar; the three tabs on its chalkboard open the three rooms. -->
+    <section id="bar" data-scene aria-label="The counter">
+      <div class="wrap">
+        <!-- the menu board: over the 3D chalkboard on laptops with WebGL, else a flat slate. Each tab opens its room. -->
+        <div class="bar-room">
+        <div class="menu-board" data-anchor="board"><!-- laptops with WebGL: placed over the 3D chalkboard (pavilion.js); else the flat slate -->
+          <h2 class="sr-only">What can I get you?</h2>
+          <ol class="stops">
+            <li><a class="stop" href="#specials" data-stop="specials"><span class="stop-name">My Builds</span></a></li>
+            <li><a class="stop" href="#shifts" data-stop="shifts"><span class="stop-name">Experience</span></a></li>
+            <li><a class="stop" href="#offclock" data-stop="offclock"><span class="stop-name">About me</span></a></li>
+          </ol>
+          <p class="board-hint">Click on each to discover</p>
+        </div>
+<!-- the chalk on the tabs (filter: url(#chalk)) -->
+<svg class="sprite" aria-hidden="true" focusable="false"><filter id="chalk" x="-4%" y="-15%" width="108%" height="130%">
+<feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="7" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="2" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.8" result="grain"/>
+<feComposite in="d" in2="grain" operator="in"/></filter></svg>
+        </div>
+      </div>
+      <a class="step-cue" href="#register">Scroll to experience more<span class="cue-count">3 of 4</span></a>
+    </section>
+
+    <!-- 4. THE REGISTER (REDESIGN Chat 4): the end of the bar in 3D. The bio on the cork board, the receipt out of the
+         printer, the links + "Let's get coffee!" on the wall plaque. With no WebGL / no JS it is a plain column. -->
+    <section id="register" data-scene aria-label="The register">
+      <div class="wrap register">
+        <!-- REDESIGN Chat 4: the register, the printer, the cork board and the wall plaque are 3D (pavilion.js); these are
+             placed over them (data-anchor). No WebGL, a phone or no JS: a plain column. -->
+        <div class="cork" data-anchor="cork">
+          <figure class="bio-photo"><span class="tape" aria-hidden="true"></span><img src="assets/about/ethan-florence.jpg" alt="Me in Florence at sunset" width="640" height="800"></figure>
+          <article class="bio-card"><span class="bio-pin" aria-hidden="true"></span>
+            <h2>I’m Ethan.</h2>
+            <p>I love the whole process of making coffee, which includes trying new beans, choosing a drink, and pouring the latte art. My first pours looked more like clouds than hearts, so finally pouring a tulip after weeks of practice felt amazing. However, the best part is watching people enjoy it, whether at Thanksgiving dinner or when they’re stopping by my house.</p>
+            <p>I take the same approach to tech, and to life. I explore an idea, build it, learn, and iterate. Then comes the most exciting part, which is sharing what I’ve built with others!</p>
+          </article>
+        </div>
+        <!-- the receipt: over the 3D it is real paper (pavilion.js draws these words on it); this HTML lies over it unseen, for screen readers, and shows with no WebGL, no JS or big text -->
+        <div class="paper" data-anchor="receipt">
+          <p class="paper-head">📍 Bay Area<br>🎓 UC Davis ’30<br>💼 Open to summer 2027 internships<br>🎯 Business: tech, finance, marketing</p>
+        </div>
+        <div class="desk" data-anchor="till">
+          <nav class="links" aria-label="Ethan online">
+            <a href="https://www.linkedin.com/in/ethan-yap-827a45346/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
+            <a href="https://github.com/ethankwyap-stack" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+            <a href="https://www.instagram.com/ethan.yap1" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
+          </nav>
+          <a class="button" href="mailto:ethankw.yap@gmail.com?subject=Coffee%3F">Let’s get coffee!</a>
+          <span class="click-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Click to email me</span>
+        </div>
+      </div>
+      <!-- the email card (Ethan 2026-11-29: most visitors have no mail app): main.js fills it from the button's own mailto and opens it. No JS: never shows, the button is the plain mailto -->
+      <div class="email-card" popover tabindex="-1" role="dialog" aria-labelledby="email-title">
+        <h3 id="email-title">Let’s get coffee!</h3>
+        <button class="email-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+        <p class="email-address"></p>
+        <div class="email-ways"><button class="button email-copy" type="button" autofocus>Copy email</button><a class="email-gmail" target="_blank" rel="noopener">Write in Gmail</a></div>
+        <a class="email-app">Use my mail app</a>
+        <span class="sr-only" role="status"></span>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- THE ROOMS. With JavaScript each one is a full-screen room you enter through the mug. -->
+
+    <section class="room" id="specials" aria-label="My Builds">
+      <div class="wrap">
+        <button class="back" type="button">&larr; Back to the bar</button>
+        <div class="room-head">
+          <div><h2>My Builds</h2></div>
+        </div>
+        <!-- a roaster's shelf: one coffee bag per build (main.js fills it from content.js), the drum roaster at the end -->
+        <ul class="bags">
+          <li class="roaster-slot">
+            <div class="roaster">
+              <svg class="roaster-art" viewBox="0 -50 160 210" aria-hidden="true">
+                <defs><linearGradient id="smoke-fade" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="-48"><stop offset="0" stop-color="#8a7a6a" stop-opacity="0.5"/><stop offset="1" stop-color="#8a7a6a" stop-opacity="0"/></linearGradient>
+                  <linearGradient id="r-steel" x1="0" x2="1"><stop offset="0" stop-color="#7d7871"/><stop offset=".35" stop-color="#e6e2db"/><stop offset=".55" stop-color="#b3aea6"/><stop offset="1" stop-color="#6e6962"/></linearGradient>
+                  <linearGradient id="r-navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4a6e"/><stop offset=".12" stop-color="#25324f"/><stop offset=".85" stop-color="#1a2338"/><stop offset="1" stop-color="#10172a"/></linearGradient>
+                  <linearGradient id="r-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0dcaa"/><stop offset=".45" stop-color="#c9a45c"/><stop offset="1" stop-color="#8f6b2c"/></linearGradient>
+                  <radialGradient id="r-glow"><stop offset="0" stop-color="#ffcf7a"/><stop offset=".55" stop-color="#e0782c"/><stop offset="1" stop-color="#6a2a0e"/></radialGradient></defs>
+                <path class="smoke" d="M129 10C123 2 135-8 129-18C123-28 135-38 129-48"/>
+                <path class="smoke two" d="M130 10C136 2 124-8 130-18C136-28 124-38 130-48"/>
+                <path class="metal" d="M124 12H134V58H124Z"/>
+                <path class="metal" d="M56 14H94L83 40H67Z"/>
+                <path class="metal" d="M68 40H82V50H68Z"/>
+                <rect class="metal body" x="26" y="50" width="104" height="66" rx="7"/>
+                <circle class="window" cx="74" cy="83" r="23"/>
+                <g class="drum"><circle cx="74" cy="83" r="16"/><path d="M74 63V103M54 83H94M60 69L88 97M88 69L60 97"/></g>
+                <circle class="bezel" cx="74" cy="83" r="23"/>
+                <circle class="knob" cx="114" cy="66" r="4"/><circle class="knob" cx="114" cy="80" r="4"/>
+                <path class="legs" d="M36 116L31 154M118 116L123 154M24 154H130"/>
+                <path class="metal" d="M40 128Q74 146 108 128Q74 118 40 128Z"/>
+                <path d="M58 129h1M66 132h1M76 130h1M86 133h1M92 129h1" class="beans"/>
+              </svg>
+              <div class="roast-tag"><span class="roast-head">Now roasting</span><b class="roast-what"></b></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="room" id="shifts" aria-label="Experience">
+      <div class="wrap">
+        <button class="back" type="button">&larr; Back to the bar</button>
+        <div class="room-head">
+          <div><h2>Experience</h2></div>
+        </div>
+        <ol class="tickets"></ol>
+      </div>
+    </section>
+
+    <section class="room" id="offclock" aria-label="About me">
+      <div class="wrap">
+        <button class="back" type="button">&larr; Back to the bar</button>
+        <div class="room-head">
+          <div><h2>About me</h2></div>
+        </div>
+        <div class="cards"></div>
+      </div>
+    </section>
+
+    <!-- the three tabs again, on top of whichever room is open (with JS only), so you can switch without going back -->
+    <nav class="room-tabs" aria-label="The menu">
+      <a href="#specials">My Builds</a>
+      <a href="#shifts">Experience</a>
+      <a href="#offclock">About me</a>
+    </nav>
+
+  </main>
+
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+  <!-- the 3D pavilion (PLAN-redesign.md): three.js + ez-tree from jsDelivr, pinned, no build step, $0 -->
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "@dgreenheck/ez-tree": "https://cdn.jsdelivr.net/npm/@dgreenheck/ez-tree@1.1.0/build/ez-tree.es.js"
+  } }
+  </script>
+  <!-- only when the browser can draw 3D (WebGL2): otherwise the still picture stays and nothing is downloaded -->
+  <script type="module">if (document.documentElement.classList.contains("gl")) import("./pavilion.js").catch(() => {
+    document.documentElement.classList.remove("gl");
+    const stage = document.querySelector(".stage");
+    stage.classList.remove("lit", "anchored");
+    stage.querySelectorAll("[data-anchor]").forEach(el => el.removeAttribute("style"));
+  });</script>
+</body>
+</html>

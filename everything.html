@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ethan Yap · Quick view</title>
+  <meta name="description" content="Everything from Ethan Yap's coffee shop site on one page: builds, experience, about me and books.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="everything.css">
+</head>
+<body>
+  <!-- PLAN-alex-feedback.md 2.4: the whole shop on ONE plain page. No stage, no 3D, no motion. A SHOW page.
+       everything.js fills it from content.js (the cards) and from index.html itself (bio, receipt, links), so the
+       words can never drift from the shop. verify/everything.mjs -->
+  <header class="ev-top">
+    <a class="ev-name" href="index.html">Ethan Yap</a>
+    <a class="ev-walk" href="index.html">Walk through the shop</a>
+  </header>
+
+  <main>
+    <noscript><p class="ev-note">This page is built by JavaScript. <a href="index.html">The shop</a> reads as one plain page with it off.</p></noscript>
+    <section class="ev-intro" aria-label="About Ethan"></section>
+    <section id="experience" aria-labelledby="h-exp"><h2 id="h-exp">Experience</h2><ol class="ev-jobs"></ol></section>
+    <section id="builds" aria-labelledby="h-builds"><h2 id="h-builds">My Builds</h2><div class="ev-builds"></div></section>
+    <section id="about" aria-labelledby="h-about"><h2 id="h-about">About me</h2><div class="ev-cards"></div></section>
+    <section id="books" aria-labelledby="h-books"><h2 id="h-books">Reading list</h2><div class="ev-books"></div></section>
+  </main>
+
+  <footer class="ev-end"></footer>
+
+  <script src="content.js"></script>
+  <script src="everything.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance Board case study · Ethan Yap</title>
+  <meta name="description" content="How Ethan Yap built Finance Board, a private research board where an internship cohort shares, builds on and picks AI × finance research.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="everything.css">
+</head>
+<body>
+  <!-- The Finance Board case study (Ethan 2026-12-02: words approved in chat, "ok"). A SHOW page, plain HTML: works with JS off.
+       Words come from ~/esgre/board (HANDOFF, WORKS, SECURITY-HANDOFF) + the experience bank. Never the company's, the founder's or an
+       intern's name, never a real topic posted on the board, never "users". The film: verify/demo-finance-board.mjs (fake data, logo masked).
+       Checks: verify/case.mjs -->
+  <header class="ev-top">
+    <a class="ev-name" href="index.html">Ethan Yap</a>
+    <a class="ev-walk" href="everything.html#builds">All my builds</a>
+  </header>
+  <main class="cs">
+    <header class="cs-hero">
+      <p class="ev-tag">Case study · Team tool</p>
+      <h1>Finance Board</h1>
+      <p class="cs-lede">A private research board where an internship cohort shares, builds on and picks AI × finance research.</p>
+      <p class="cs-act"><a class="button" href="https://github.com/ethankwyap-stack/finance-board-showcase" target="_blank" rel="noopener">See the showcase ↗</a></p>
+      <figure class="cs-film">
+        <video src="assets/case/finance-board-demo.mp4" poster="assets/case/finance-board-demo.jpg" width="1920" height="1080" muted playsinline loop controls preload="metadata"
+          aria-label="A 30 second silent demo of Finance Board on made-up data: research ideas on the board, a new idea posted with its source, evidence and a vote added, an editor picking ideas for the monthly issue, and outreach to a firm marked as contacted."></video>
+      </figure>
+    </header>
+    <section aria-labelledby="h-problem">
+      <h2 id="h-problem">The problem</h2>
+      <p>24 interns in an AI × finance internship each look into how AI is changing an industry. We needed one place to share those ideas, build on them together, and link them back to finance. The editors also needed a way to pick the best ones for a monthly newsletter to hedge fund, private equity and real estate investors.</p>
+    </section>
+    <section aria-labelledby="h-what">
+      <h2 id="h-what">What I built</h2>
+      <p>A private research board. You sign in with Google, and only emails on the team list get in. Interns post an idea with its source, then add evidence, ask questions and vote. Editors pick the best ideas for the monthly issue.</p>
+    </section>
+    <section aria-labelledby="h-how">
+      <h2 id="h-how">How I built it</h2>
+      <ul class="cs-list">
+        <li>I started from a team survey and the founder’s review. I turned all that feedback into a 12-feature plan.</li>
+        <li>I built it with AI coding agents. Then a separate agent reviewed the code.</li>
+        <li>Node.js and plain JavaScript on Vercel, with Upstash Redis to store the board. Everything runs on free tiers, so it costs $0.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="h-hard">
+      <h2 id="h-hard">Challenges: two people saving at once</h2>
+      <ul class="cs-list">
+        <li>When two interns claim the same idea at the same moment, only one may win. A plain “read, then write” let both win.</li>
+        <li>Now every save first checks that nothing changed since it read the board. If something did change, it tries again with fresh data.</li>
+        <li>A save that fails halfway keeps nothing. I tested this on a real throwaway Redis database, not only on a fake one.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="h-check">
+      <h2 id="h-check">Checking my own work</h2>
+      <ul class="cs-list">
+        <li>92 automated tests and 183 browser checks with fake data. They cover light and dark mode, on laptop and phone.</li>
+        <li>I ran a security audit on my own app. It found 4 real issues, and I fixed them all:
+          <ul class="cs-list">
+            <li>one intern could post so much that the board got too big to load</li>
+            <li>logging out did not really log you out: a copied login still worked for 90 days</li>
+            <li>taking away an admin’s access did not always work</li>
+            <li>a refused request still loaded the whole board, so spam was cheap to send</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+    <section aria-labelledby="h-learned">
+      <h2 id="h-learned">What I learned</h2>
+      <p class="cs-pull">When a team needs something to succeed or to fix a problem, I can build it. Seeing people actually use what I built is the most exciting and satisfying part.</p>
+    </section>
+  </main>
+
+  <footer class="ev-end">
+    <a class="ev-walk" href="index.html">Walk through the shop</a>
+    <a href="everything.html#builds">All my builds</a>
+  </footer>
+
+  <script>
+    // the film plays by itself, muted; reduced motion = it waits (its controls are always there). verify/case.mjs C6 + R1
+    const film = document.querySelector(".cs-film video");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(() => {});
+  </script>
+</body>
+</html>
